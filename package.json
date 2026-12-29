@@ -1,0 +1,16 @@
+{
+  "name": "subzerodev-packages-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && node preview.mjs",
+    "test": "node build.mjs && node --test"
+  },
+  "devDependencies": {
+    "subzerodev-platform-ui-masthead": "0.0.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
