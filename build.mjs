@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { defineTheme, renderMasthead } from "subzerodev-platform-ui-masthead";
 import { darkTheme, ecosystem, ecosystemLabel } from "subzerodev-platform-ui-masthead/presets/subzerodev";
+import { diagram } from "./diagram.mjs";
 import { packages } from "./packages.mjs";
 
 const address = "https://packages.subzerodev.com/";
@@ -82,6 +83,7 @@ const pages = [
     title: "SubZeroDev | Packages",
     description: overview,
     content: `<h1>The Parts Underneath</h1><p>${escape(overview)}</p>` +
+      diagram() +
       list(packages.map((item) => `${link(item.file, item.name)}: ${escape(item.line)}`)),
   },
   ...packages.map((item) => ({
